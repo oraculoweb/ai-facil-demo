@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132739">
+  <title>¿Dónde está el público potencial de AI Fácil?</title>
+  <style>
+    /* Base, contraste y distribución de la página */
+    :root {
+      color-scheme: light;
+      --fondo: #f2f5f7;
+      --papel: #fff;
+      --tinta: #172c3c;
+      --secundario: #465c6a;
+      --borde: #d8e1e7;
+      --rojo: #a3273b;
+      --rojo-suave: #fbe9ec;
+      --verde: #166044;
+      --verde-suave: #e3f4eb;
+      --amarillo: #694800;
+      --amarillo-suave: #fff1cf;
+      --radio: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--tinta);
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    h1, h2, p { margin: 0; }
+    [hidden] { display: none !important; }
+
+    :focus-visible {
+      outline: 3px solid #127856;
+      outline-offset: 3px;
+    }
+
+    .contenedor { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+
+    .cabecera {
+      color: white;
+      padding-block: 54px 72px;
+      background: radial-gradient(ellipse at 95% 10%, #1d5155 0%, transparent 65%), #132739;
+    }
+
+    .marca {
+      color: #a3e6cc;
+      font-size: .85rem;
+      font-weight: 750;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 810px;
+      margin-block: 10px 12px;
+      font-size: clamp(2rem, 5.25vw, 3.65rem);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+
+    .cabecera p:last-child { max-width: 650px; color: #e1edf0; }
+
+    main {
+      position: relative;
+      display: grid;
+      gap: 22px;
+      margin-block: -30px 24px;
+    }
+
+    .indicadores {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 0;
+    }
+
+    .tarjeta, .panel, .aviso {
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      background: var(--papel);
+    }
+
+    .tarjeta {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 14px #152b3b0b;
+    }
+
+    dt { color: var(--secundario); font-weight: 650; }
+    dd {
+      margin: 0;
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      font-weight: 760;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .tarjeta:last-child dd { color: var(--rojo); }
+    .panel { min-width: 0; overflow: hidden; }
+    .panel > header { padding: 22px 24px 16px; }
+    h2 { font-size: clamp(1.25rem, 3vw, 1.55rem); line-height: 1.2; }
+    .panel header p, .sin-resultados { margin-top: 6px; color: var(--secundario); }
+
+    .aviso { padding: 14px 18px; color: var(--secundario); }
+    .aviso[data-error] {
+      background: var(--rojo-suave);
+      border-color: #e6abb4;
+      color: #7a1d30;
+    }
+
+    /* Barras proporcionales al mayor público potencial del gráfico */
+    .barras {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0 24px 24px;
+      list-style: none;
+    }
+
+    .barra {
+      display: grid;
+      grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) minmax(5.5rem, auto);
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nombre-barra { font-size: .95rem; font-weight: 650; overflow-wrap: anywhere; }
+    .pista { height: 12px; border-radius: 99px; background: var(--rojo-suave); overflow: hidden; }
+    .relleno { display: block; height: 100%; border-radius: inherit; background: var(--rojo); }
+    .valor-barra { color: var(--rojo); text-align: right; font-weight: 750; font-variant-numeric: tabular-nums; }
+    .sin-resultados { padding: 0 24px 24px; }
+
+    /* La tabla conserva sus columnas y se desplaza dentro del panel */
+    .encabezado-tabla { display: flex; justify-content: space-between; align-items: end; gap: 12px 20px; flex-wrap: wrap; }
+    .filtro { display: grid; gap: 4px; color: var(--secundario); font-size: .875rem; font-weight: 650; }
+
+    select {
+      min-width: 140px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid #7a909b;
+      border-radius: 8px;
+      background: white;
+      color: var(--tinta);
+      font: inherit;
+    }
+
+    .desplazamiento { overflow-x: auto; }
+    .desplazamiento:focus-visible { outline-offset: -3px; }
+    .pista-tabla { display: none; margin: 0 24px 12px; color: var(--secundario); font-size: .85rem; }
+
+    table { width: 100%; min-width: 760px; border-collapse: collapse; }
+    th, td { padding: 12px 14px; border-top: 1px solid var(--borde); text-align: left; }
+    tr > :first-child { padding-inline-start: 24px; }
+    tr > :last-child { padding-inline-end: 24px; }
+    thead { background: #eaf0f4; }
+    thead th { font-size: .85rem; }
+    tbody th, td { font-size: .925rem; }
+    tbody th { font-weight: 650; }
+    tbody tr:nth-child(even) { background: #f7f9fb; }
+    .numero { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .semaforo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 99px;
+      padding: 4px 9px;
+      font-size: .82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .semaforo-1 { background: var(--rojo-suave); color: var(--rojo); }
+    .semaforo-2 { background: var(--amarillo-suave); color: var(--amarillo); }
+    .semaforo-3 { background: var(--verde-suave); color: var(--verde); }
+
+    footer {
+      padding-block: 16px 28px;
+      border-top: 1px solid var(--borde);
+      color: var(--secundario);
+      font-size: .875rem;
+    }
+
+    footer p + p { margin-top: 6px; }
+
+    @media (max-width: 820px) {
+      .pista-tabla { display: block; }
+    }
+
+    @media (max-width: 620px) {
+      .contenedor { width: calc(100% - 32px); }
+      .cabecera { padding-block: 32px 58px; }
+      main { gap: 16px; margin-top: -24px; }
+      .indicadores { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .tarjeta { flex-direction: row; align-items: center; padding: 12px 14px; }
+      dd { text-align: right; }
+      .panel > header { padding-inline: 16px; }
+      .barras, .sin-resultados { padding-inline: 16px; }
+      .barra { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; }
+      .barra .pista { grid-column: 1 / -1; grid-row: 2; height: 9px; }
+      .pista-tabla { margin-inline: 16px; }
+      tr > :first-child { padding-inline-start: 16px; }
+    }
+  </style>
+  <script src="config.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <p class="marca">AI Fácil · Lima Metropolitana y Callao</p>
+      <h1>¿Dónde está el público potencial de AI Fácil?</h1>
+      <p>Compara el público potencial y la penetración de AI Fácil por distrito para identificar oportunidades de crecimiento.</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <dl class="indicadores" aria-label="Indicadores de Lima Metropolitana y Callao">
+      <div class="tarjeta"><dt>Público potencial total</dt><dd id="total-publico">—</dd></div>
+      <div class="tarjeta"><dt>Clientes totales</dt><dd id="total-clientes">—</dd></div>
+      <div class="tarjeta"><dt>Distritos con semáforo rojo</dt><dd id="total-rojos">—</dd></div>
+    </dl>
+
+    <p class="aviso" id="estado" role="status">Cargando datos de los distritos…</p>
+
+    <section class="panel" aria-labelledby="titulo-grafico">
+      <header>
+        <h2 id="titulo-grafico">Distritos con mayor oportunidad</h2>
+        <p>Los 10 distritos con semáforo rojo y mayor público potencial.</p>
+      </header>
+      <ul class="barras" id="barras" aria-label="Público potencial por distrito" hidden></ul>
+      <p class="sin-resultados" id="estado-grafico" hidden></p>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-tabla">
+      <header class="encabezado-tabla">
+        <div>
+          <h2 id="titulo-tabla">Todos los distritos</h2>
+          <p>De menor a mayor penetración por 10 mil.</p>
+        </div>
+        <label class="filtro" for="provincia">
+          Provincia
+          <select id="provincia" disabled>
+            <option value="">Todas</option>
+            <option value="lima">Lima</option>
+            <option value="callao">Callao</option>
+          </select>
+        </label>
+      </header>
+      <p class="pista-tabla" id="pista-tabla" hidden>Desliza la tabla para ver todas las columnas.</p>
+      <div class="desplazamiento" id="contenedor-tabla" role="region" aria-labelledby="titulo-tabla" tabindex="0" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Distrito</th>
+              <th scope="col">Provincia</th>
+              <th scope="col" class="numero">Público potencial</th>
+              <th scope="col" class="numero">Clientes</th>
+              <th scope="col" class="numero" aria-sort="ascending">Penetración por 10 mil</th>
+              <th scope="col">Semáforo</th>
+            </tr>
+          </thead>
+          <tbody id="distritos"></tbody>
+        </table>
+      </div>
+      <p class="sin-resultados" id="estado-tabla" role="status" hidden></p>
+    </section>
+  </main>
+
+  <footer class="contenedor">
+    <p><strong>Fuente.</strong> Censos Nacionales de Población y Vivienda 2025, INEI.</p>
+    <p>Los clientes son sintéticos.</p>
+    <p><strong>Supuesto del público potencial.</strong> Población de 15 años a más multiplicada por el porcentaje de hogares con internet fijo.</p>
+  </footer>
+
+  <script>
+    // Conserva los valores ausentes y formatea los números para Perú.
+    const formato = new Intl.NumberFormat('es-PE', { maximumFractionDigits: 2 });
+    const nombres = new Intl.Collator('es');
+    const estados = {
+      1: ['🔴', 'oportunidad'],
+      2: ['🟡', 'por reforzar'],
+      3: ['🟢', 'cubierto']
+    };
+
+    const estado = document.querySelector('#estado');
+    const filtro = document.querySelector('#provincia');
+    const barras = document.querySelector('#barras');
+    const estadoGrafico = document.querySelector('#estado-grafico');
+    const cuerpo = document.querySelector('#distritos');
+    const contenedorTabla = document.querySelector('#contenedor-tabla');
+    const pistaTabla = document.querySelector('#pista-tabla');
+    const estadoTabla = document.querySelector('#estado-tabla');
+
+    function numero(valor) {
+      if (valor == null || (typeof valor === 'string' && !valor.trim())) return null;
+      const convertido = Number(valor);
+      return Number.isFinite(convertido) ? convertido : null;
+    }
+
+    function mostrarNumero(valor) {
+      return valor == null ? '—' : formato.format(valor);
+    }
+
+    function elemento(etiqueta, clase, texto) {
+      const nodo = document.createElement(etiqueta);
+      if (clase) nodo.className = clase;
+      if (texto != null) nodo.textContent = texto;
+      return nodo;
+    }
+
+    function sumar(distritos, campo) {
+      if (distritos.some(distrito => distrito[campo] == null)) return null;
+      return distritos.reduce((total, distrito) => total + distrito[campo], 0);
+    }
+
+    function dibujarGrafico(rojos) {
+      const principales = rojos.filter(distrito => distrito.publico != null)
+        .sort((a, b) => b.publico - a.publico || nombres.compare(a.distrito, b.distrito))
+        .slice(0, 10);
+      if (!principales.length) {
+        estadoGrafico.textContent = 'No hay distritos con semáforo rojo y público potencial disponible.';
+        estadoGrafico.hidden = false;
+        return;
+      }
+
+      const maximo = principales[0].publico;
+      for (const distrito of principales) {
+        const fila = elemento('li', 'barra');
+        const pista = elemento('span', 'pista');
+        const relleno = elemento('span', 'relleno');
+        pista.setAttribute('aria-hidden', 'true');
+        relleno.style.width = (maximo > 0 ? distrito.publico / maximo * 100 : 0) + '%';
+        pista.append(relleno);
+        fila.append(
+          elemento('span', 'nombre-barra', distrito.distrito),
+          pista,
+          elemento('span', 'valor-barra', mostrarNumero(distrito.publico))
+        );
+        barras.append(fila);
+      }
+      barras.hidden = false;
+    }
+
+    function dibujarTabla(distritos) {
+      const provincia = filtro.value;
+      const visibles = provincia
+        ? distritos.filter(distrito => distrito.provincia.trim().toLowerCase() === provincia)
+        : distritos;
+
+      const filas = document.createDocumentFragment();
+      for (const distrito of visibles) {
+        const fila = elemento('tr');
+        const nombre = elemento('th', null, distrito.distrito);
+        nombre.scope = 'row';
+        const semaforo = elemento('td');
+        const nivel = estados[distrito.tercil];
+        if (nivel) {
+          const etiqueta = elemento('span', 'semaforo semaforo-' + distrito.tercil);
+          const icono = elemento('span', null, nivel[0]);
+          icono.setAttribute('aria-hidden', 'true');
+          etiqueta.append(icono, nivel[1]);
+          semaforo.append(etiqueta);
+        } else {
+          semaforo.textContent = '—';
+        }
+
+        fila.append(
+          nombre,
+          elemento('td', null, distrito.provincia),
+          elemento('td', 'numero', mostrarNumero(distrito.publico)),
+          elemento('td', 'numero', mostrarNumero(distrito.clientes)),
+          elemento('td', 'numero', mostrarNumero(distrito.penetracion)),
+          semaforo
+        );
+        filas.append(fila);
+      }
+
+      cuerpo.replaceChildren(filas);
+      contenedorTabla.scrollLeft = 0;
+      contenedorTabla.hidden = !visibles.length;
+      pistaTabla.hidden = !visibles.length;
+      estadoTabla.hidden = Boolean(visibles.length);
+      estadoTabla.textContent = visibles.length ? '' : 'No hay distritos para la provincia seleccionada.';
+    }
+
+    function mostrarError(mensaje) {
+      estado.textContent = mensaje;
+      estado.setAttribute('data-error', '');
+    }
+
+    // Carga y consulta la vista una vez. El filtro actúa solo sobre la tabla.
+    async function cargar() {
+      if (typeof SUPABASE_URL !== 'string' || !SUPABASE_URL.trim() ||
+          typeof SUPABASE_KEY !== 'string' || !SUPABASE_KEY.trim()) {
+        mostrarError('Falta la configuración de Supabase. Verifica que config.js esté junto a index.html y defina SUPABASE_URL y SUPABASE_KEY.');
+        return;
+      }
+
+      try {
+        const url = SUPABASE_URL.trim().replace(/\/+$/, '') + '/rest/v1/oportunidad_distrito?select=*';
+        const respuesta = await fetch(url, {
+          headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY }
+        });
+
+        if (!respuesta.ok) {
+          mostrarError('No se pudieron cargar los distritos (HTTP ' + respuesta.status + '). Verifica la configuración y el acceso a la vista en Supabase.');
+          return;
+        }
+
+        const datos = await respuesta.json();
+        if (!Array.isArray(datos)) throw new Error('Respuesta inesperada');
+        if (!datos.length) {
+          estado.textContent = 'La vista de Supabase no devolvió distritos.';
+          return;
+        }
+
+        const distritos = datos.map(fila => ({
+          distrito: fila.distrito ?? '—',
+          provincia: fila.provincia ?? '—',
+          publico: numero(fila.publico_potencial),
+          clientes: numero(fila.clientes),
+          penetracion: numero(fila.penetracion_x10mil),
+          tercil: numero(fila.tercil)
+        })).sort((a, b) => {
+          if (a.penetracion === b.penetracion) return nombres.compare(a.distrito, b.distrito);
+          return (a.penetracion ?? Infinity) - (b.penetracion ?? Infinity);
+        });
+
+        const rojos = distritos.filter(distrito => distrito.tercil === 1);
+        document.querySelector('#total-publico').textContent = mostrarNumero(sumar(distritos, 'publico'));
+        document.querySelector('#total-clientes').textContent = mostrarNumero(sumar(distritos, 'clientes'));
+        document.querySelector('#total-rojos').textContent = mostrarNumero(rojos.length);
+
+        dibujarGrafico(rojos);
+        dibujarTabla(distritos);
+        filtro.addEventListener('change', () => dibujarTabla(distritos));
+        filtro.disabled = false;
+        estado.hidden = true;
+      } catch {
+        mostrarError('No se pudieron cargar los datos de Supabase. Revisa tu conexión y vuelve a cargar la página.');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', cargar);
+  </script>
+</body>
+</html>
