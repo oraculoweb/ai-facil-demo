@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#132739">
+  <meta name="theme-color" content="#ffd36a">
   <title>¿Dónde está el público potencial de AI Fácil?</title>
   <style>
     /* Base, contraste y distribución de la página */
@@ -43,17 +43,30 @@
     .contenedor { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 
     .cabecera {
-      color: white;
+      color: #30200f;
       padding-block: 54px 72px;
-      background: radial-gradient(ellipse at 95% 10%, #1d5155 0%, transparent 65%), #132739;
+      background: linear-gradient(115deg, #fff2a8 0%, #ffd36a 55%, #ff9b47 100%);
     }
 
     .marca {
-      color: #a3e6cc;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #5c300f;
       font-size: .85rem;
       font-weight: 750;
       letter-spacing: .09em;
       text-transform: uppercase;
+    }
+
+    /* Bandera del Perú con tres franjas verticales. */
+    .bandera-peru {
+      flex: none;
+      width: 30px;
+      height: 20px;
+      border: 1px solid #802030;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #d91023 0 33.333%, #fff 33.333% 66.667%, #d91023 66.667% 100%);
     }
 
     h1 {
@@ -65,7 +78,7 @@
       text-wrap: balance;
     }
 
-    .cabecera p:last-child { max-width: 650px; color: #e1edf0; }
+    .cabecera p:last-child { max-width: 650px; color: #4d2b14; }
 
     main {
       position: relative;
@@ -219,7 +232,10 @@
 <body>
   <header class="cabecera">
     <div class="contenedor">
-      <p class="marca">AI Fácil · Lima Metropolitana y Callao</p>
+      <p class="marca">
+        <span class="bandera-peru" role="img" aria-label="Bandera del Perú"></span>
+        <span>AI Fácil · Lima Metropolitana y Callao</span>
+      </p>
       <h1>¿Dónde está el público potencial de AI Fácil?</h1>
       <p>Compara el público potencial y la penetración de AI Fácil por distrito para identificar oportunidades de crecimiento.</p>
     </div>
